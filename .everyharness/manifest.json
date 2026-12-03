@@ -6,28 +6,28 @@
       "sha256": "2287d91f4408d64be91775efe1244950ff828fca5209946177f8a4cc68595ecd"
     },
     ".claude-plugin/marketplace.json": {
-      "sha256": "6f94ab6bc5ff49ae1756f775a2dc466cd5a2b4685bce1d3d5ec666c7bf589436"
+      "sha256": "229c1369e88abf60f1a653d634e705e4fdf86d999f279f14e5c1c2cc2cfe6d07"
     },
     ".claude-plugin/plugin.json": {
-      "sha256": "0ef3683d2acc522bbdd0cbf61231898aa90748b288af8cb379d11dcf6d150cf7"
+      "sha256": "f093a66bbb3951f8ec3c7f0ba6e907fee51d840d43687a5c80d56f29de183a8d"
     },
     ".codex-plugin/plugin.json": {
-      "sha256": "132bfdaf3b130589a3f1845736b3db3c6eaa973a02be9c1677b64bc978729615"
+      "sha256": "3c928029a2d4397551a632475b61ff1a6098ca3614feb39b22319a20e74fd29d"
     },
     ".cursor-plugin/plugin.json": {
-      "sha256": "cbe54a9a31effde2f0258418eef12cb042132ac713843a4dd40db6aba84a367a"
+      "sha256": "7d4d64646a74dbc705b0173e440406bb95ffb19d1e34886ef12fdd1b4ba615be"
     },
     ".devin-plugin/plugin.json": {
-      "sha256": "8a53f71d9c5dabb678fcbd3613fcfc859089aeab6a5e0c8f4b00ee8cb76cb967"
+      "sha256": "bb9b5d667788978e911bbb8509539fd843bd8308c66fa2654a496297b1310c27"
     },
     ".hermes-plugin/__init__.py": {
       "sha256": "fb00bc07aa160b0fdcfef119bc70881998a6d3457788faf4fd9c1f156b5457a2"
     },
     ".hermes-plugin/plugin.yaml": {
-      "sha256": "9b32e60f2cb7c4cc0682e1c0f026da62c06cddc7b4beb80ab8dee0f7511a28dd"
+      "sha256": "2853f0233ec011572e015bc26890c8a15f0e11b505f06156730d0805312b546d"
     },
     ".kimi-plugin/plugin.json": {
-      "sha256": "9be6e79cf7f8d4d28607b997c6a484be5694cc177e7d61325de0ce9d7b439269"
+      "sha256": "efcad344fb69d0dde55c2bf2ca68701269b630eefdb1e10a845a31caa3a471fc"
     },
     ".opencode/plugins/shepherd-pr.js": {
       "sha256": "b39c95607ef6c695a0a45fc68f740a0c585c57d40f9de0b74031f28624578684"
@@ -75,13 +75,13 @@
       "sha256": "9907824a2d77cee015a49c269aeeb740bd0d1cd298b5a11c16ca172cc39c32aa"
     },
     "gemini-extension.json": {
-      "sha256": "228fc1946c4599a73b9c46ed6ab5a6c47707fd40c7d0eded44cd4b0c9906b938"
+      "sha256": "89626b4c7719d5938b491dbe873f56ec45fc80ed383ad63da48c78d7e5bc69ab"
     },
     "package.json": {
-      "sha256": "45059c69f94b6e05ac947709e080e84aece8766588dec1af938d1e9a93bb3f32"
+      "sha256": "b924c00dacdf733abee76cdcb28072f529f01db0fa0af9d37f4a2c7c8006e57b"
     },
     "plugin.json": {
-      "sha256": "3fb7da32f1c795a464be11850a6829dfafc13c2f07f3747a813fc661c90437a4"
+      "sha256": "1e0138162e2bb0195773205b2b930e8f29f8f70f6fd6c2fc3f4609d72078f6c9"
     }
   }
 }

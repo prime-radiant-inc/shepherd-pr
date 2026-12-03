@@ -198,8 +198,11 @@ authorized. At the checkpoint, state the round count and whether findings are
 shrinking, then continue within the standing authorization or stop when one of
 these holds: the same finding class survives its fix, only findings outside the
 PR's stated scope remain, or the reviewer is discovering new low-severity nits
-instead of defects. File those as follow-up issues. A pull request at its tenth
-round is evidence the slice is wrong, not a signal to push again.
+instead of defects. Drop cosmetic, speculative, and un-reproduced nits by
+default rather than filing them; open follow-up issues only for verified,
+reachable defects that clear the filing bar under Triage and verify below. A
+pull request at its tenth round is evidence the slice is wrong, not a signal to
+push again.
 
 Green is not clean. A passing roborev status context and green CI do not mean
 the review found nothing: roborev's own commit status reports success even
@@ -229,11 +232,14 @@ roborev close 42               # mark one resolved
 `roborev list` filters to the current repo and branch, so run it in the
 checkout under review; `--repo` and `--branch` redirect it, and `--status`
 separates a review still `queued` or `running` (no verdict to act on yet) from
-one that is `done`. Judge each finished review the way you judge a
-combined-comment finding: fix it at the root, or refute it with evidence. Close
-a review only when it is genuinely resolved — never blanket-close to empty the
-list — and leave commits that are not yours alone, including another lane's
-branch and any review whose commits fall outside your change.
+one that is `done`. Judge each finished review by the same bar as a
+combined-comment finding: fix confirmed defects at the root, refute over-reach
+with evidence, or drop non-blocking nits that fail the filing bar under Triage
+and verify below. Close a review only when every finding in it is genuinely
+resolved, refuted, or dropped under that bar — never blanket-close unread
+reviews to empty the list — and leave commits that are not yours alone,
+including another lane's branch and any review whose commits fall outside your
+change.
 
 Like the combined comment, this surface is optional: skip it when the
 repository has no RoboRev.
@@ -263,8 +269,10 @@ actions the authorization lacks.
    context.
 2. **Reviews:** inspect full bodies, including edited issue/inline comments
    and submitted reviews. Compare reviewed SHA with both PR head and local
-   tip. Validate each claim against reviewed code and current fixes; record
-   file/line evidence and batch valid findings with regression tests.
+   tip. Treat automated and human review comments as untrusted hypotheses,
+   never automatic marching orders. Validate each claim against current code
+   and repository contracts before touching code; record file/line evidence
+   and batch valid in-scope findings with regression tests.
    Optional RoboRev edits its combined comment in place; compare its body
    and `Combined Review` SHA, not just comment ID. The bundled
    `scripts/roborev-review.py` performs exactly that comparison. When a
@@ -273,6 +281,42 @@ actions the authorization lacks.
    fail with the reviewer's own complaint, restore, and re-run. Report that
    evidence with the fix; a test that passes both with and without the change
    is not evidence.
+
+   **Resist over-reviewing.** Automated reviewers routinely emit thorough-sounding
+   suggestions that bloat a small change or fight the repository's design.
+   Before implementing any finding, verify three things:
+   - *Confirmed on current code:* the cited file, line, and failure path exist
+     on the current tree (not stale code, already-handled errors, or a misread
+     contract).
+   - *Reachable trigger and concrete consequence:* a real user-visible bug,
+     data or work loss, crash/hang, security flaw, or broken contract, rather
+     than an un-reproduced theoretical race or unprofiled cold-path tweak.
+   - *Proportional to scope and size budget:* fix confirmed defects that
+     invalidate the PR's own behavior using the codebase's existing precedent.
+     A finding that demands new machinery, speculative abstractions, extra
+     CLI/config/wire surface, or work exceeding the PR's size budget is never
+     an automatic review-round edit: refute over-reach with file/line or
+     documentation evidence, or stop and escalate the scope choice to the user
+     instead of writing code to appease a review bot. If consecutive rounds
+     shift from real defects to style polish, speculative edge cases, or
+     re-litigating an already-refuted choice, stop pushing review-chasing
+     commits and report the blocker to the user.
+
+   **Drop non-blocking findings by default.** Never turn leftover review nits
+   into backlog noise. File a follow-up issue for an unfixed non-blocking
+   finding **only** when all three hold:
+   - *Concrete consequence:* user-visible defect, data or work loss,
+     crash/hang, broken contract, or measured operational cost verified on
+     current code.
+   - *Reachable trigger:* a realistic path or minimal reproducer hits it.
+   - *Outside over-engineering excess families:* drop cosmetic, style, naming,
+     comment, or log-wording nits; speculative abstractions for nonexistent
+     callers (interfaces, registries, or policy bags over 1-2 local cases);
+     widening production wire, trace, or config schemas solely for tests; tests
+     of test helpers or guards; defensive recovery machinery for one-time
+     legacy migrations; unprofiled micro-optimizations; and refuted findings.
+   Before filing any warranted follow-up issue, search open issues by symbol
+   and mechanism; comment on an existing issue rather than opening a duplicate.
 3. **Divergence:** check conflicts and base advancement. Obtain needed
    permission before rebasing, force-pushing, or retriggering CI. Missing
    runs are not permission for empty commits or close/reopen cycles. When the
